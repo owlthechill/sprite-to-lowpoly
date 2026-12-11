@@ -67,6 +67,7 @@ def view(slug, face, image, depth=None):
             raise SystemExit(f"Grid is {im.width}x{im.height}, the {face} view is {size[0]}x{size[1]}.")
     else:
         im = Image.open(path).convert("RGBA")
+    if path.suffix != ".txt" and im.size != size:      # an exact-size image is already on the grid: keep every pixel
         if im.getchannel("A").getextrema()[0] == 255:      # generators often return a flat background
             back = im.getpixel((0, 0))[:3]
             im.putdata([(0, 0, 0, 0) if max(abs(a - b) for a, b in zip(p, back)) <= 24 else p

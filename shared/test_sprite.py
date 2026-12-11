@@ -58,6 +58,10 @@ with tempfile.TemporaryDirectory() as tmp:
     flat.save(Path(tmp, "gen.png"))
     sprite.view("box", "top", Path(tmp, "gen.png"), 3)
     assert Image.open(sprite.UPSCALE / "box-view-top.png").getcolors()[0][1] == (200, 50, 20, 255)
+    solid = Image.new("RGB", (2, 3), (200, 50, 20))          # exact size, fully covered: nothing is background
+    solid.save(Path(tmp, "solid.png"))
+    sprite.view("box", "top", Path(tmp, "solid.png"), 3)
+    assert Image.open(sprite.UPSCALE / "box-view-top.png").getcolors() == [(6, (200, 50, 20, 255))]
     Path(tmp, "grid.txt").write_text("0.0\n000")
     for rows, face, depth in (("0.0\n000", "left", 3), ("zz\nzz", "left", 2)):
         Path(tmp, "grid.txt").write_text(rows)
