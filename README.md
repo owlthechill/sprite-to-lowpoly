@@ -13,7 +13,7 @@ On Windows, clone with `git config --global core.symlinks true` so `CLAUDE.md` a
 ## Use
 
 1. Put a sprite with a transparent background (PNG, GIF, lossless WebP, TGA or TIFF) in `stages/01-intake/input/`.
-2. Ask your agent to read `AGENTS.md` and run the workflow.
+2. Run `/sprite-to-lowpoly`, or ask your agent to read `AGENTS.md` and run the workflow.
 3. The last stage moves everything to `runs/<name>/`, which git ignores.
 
 Only use sprites you have the right to use.

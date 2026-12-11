@@ -8,7 +8,7 @@ Turns an 8-bit sprite into a low-poly game model (`.blend`, `.glb`, `.fbx`) that
 2d-to-3d-asset-workflow/
 ├── AGENTS.md          (you are here; CLAUDE.md links here)
 ├── CONTEXT.md         (task routing)
-├── .agents/skills/    (Blender skills, read by path; .claude/skills links here)
+├── .agents/skills/    (Blender skills and the sprite-to-lowpoly runner; .claude/skills links here)
 ├── setup/             (settings chosen for this workflow)
 ├── shared/            (sprite.py: intake, upscale, archive; parts.py: separate parts)
 ├── stages/            (hold files only while a run is in progress)

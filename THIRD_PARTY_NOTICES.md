@@ -1,6 +1,6 @@
 # Third-party notices
 
-The skills in `.agents/skills/` are copied from the projects below, under their MIT licences.
+The `blender-*` skills in `.agents/skills/` are copied from the projects below, under their MIT licences.
 
 | Skills | Source | Commit |
 |---|---|---|
