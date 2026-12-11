@@ -1,0 +1,7 @@
+runs/
+__pycache__/
+*.blend1
+stages/*/output/*
+!stages/*/output/.gitkeep
+stages/01-intake/input/*
+!stages/01-intake/input/.gitkeep
