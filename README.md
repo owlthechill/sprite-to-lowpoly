@@ -6,14 +6,14 @@ Turns an 8-bit sprite into a low-poly game model (`.blend`, `.glb`, `.fbx`) that
 
 - Blender 5.2 or newer, on `PATH` or set in `BLENDER_EXE`
 - Python 3 with Pillow
-- An agent that reads `CLAUDE.md` or can be pointed at it
+- A coding agent that can read files and run commands
 
-On Windows, clone with `git config --global core.symlinks true` so `.claude/skills` stays a link.
+On Windows, clone with `git config --global core.symlinks true` so `CLAUDE.md` and `.claude/skills` stay links.
 
 ## Use
 
 1. Put a PNG with a transparent background in `stages/01-intake/input/`.
-2. Ask your agent to read `CLAUDE.md` and run the workflow.
+2. Ask your agent to read `AGENTS.md` and run the workflow.
 3. The last stage moves everything to `runs/<name>/`, which git ignores.
 
 Only use sprites you have the right to use.
