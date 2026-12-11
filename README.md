@@ -6,6 +6,7 @@ Turns an 8-bit sprite into a low-poly game model (`.blend`, `.glb`, `.fbx`) that
 
 - Blender 5.2 or newer, on `PATH` or set in `BLENDER_EXE`
 - Python 3 with Pillow
+- Optional: an image generation tool in your agent, for the other sides
 - A coding agent that can read files and run commands
 
 On Windows, clone with `git config --global core.symlinks true` so `CLAUDE.md` and `.claude/skills` stay links.

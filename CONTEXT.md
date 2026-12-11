@@ -5,7 +5,7 @@
 | Task Type | Go To | Description |
 |-----------|-------|-------------|
 | Add a source image | `stages/01-intake/CONTEXT.md` | Check the sprite and extract its palette |
-| Upscale | `stages/02-upscale/CONTEXT.md` | Enlarge without new colours |
+| Views | `stages/02-views/CONTEXT.md` | Enlarge the sprite and get its other sides |
 | Model | `stages/03-model/CONTEXT.md` | Build the low-poly model, its moving parts and UVs |
 | Check | `stages/04-texture/CONTEXT.md` | Check colours and quality, save the final `.blend` |
 | Export | `stages/05-export/CONTEXT.md` | Write `.glb` and `.fbx` and verify them |

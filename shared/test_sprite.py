@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as tmp:
 with tempfile.TemporaryDirectory() as tmp:
     sprite.STAGES = Path(tmp, "stages")
     sprite.INTAKE = sprite.STAGES / "01-intake/output"
+    sprite.UPSCALE = sprite.STAGES / "02-views/output"
     (sprite.STAGES / "01-intake/input").mkdir(parents=True)
     sprite.INTAKE.mkdir()
     im = Image.new("RGBA", (4, 4), (0, 0, 0, 0))
@@ -47,6 +48,24 @@ with tempfile.TemporaryDirectory() as tmp:
             return False
         assert Image.open(sprite.INTAKE / "box-source.png").getpixel((1, 0)) == (200, 50, 20, 255), name
         return True
+
+    big = im.resize((12, 12), Image.NEAREST)
+    big.save(Path(tmp, "big.png"))
+    sprite.intake(Path(tmp, "big.png"), "box")
+    assert sprite.art_scale(big) >= 3
+    flat = Image.new("RGB", (40, 40), (255, 255, 255))      # generated: no alpha, off-palette colour
+    flat.paste((190, 60, 30), (10, 10, 30, 30))
+    flat.save(Path(tmp, "gen.png"))
+    sprite.view("box", "top", Path(tmp, "gen.png"), 3)
+    assert Image.open(sprite.UPSCALE / "box-view-top.png").getcolors()[0][1] == (200, 50, 20, 255)
+    Path(tmp, "grid.txt").write_text("0.0\n000")
+    for rows, face, depth in (("0.0\n000", "left", 3), ("zz\nzz", "left", 2)):
+        Path(tmp, "grid.txt").write_text(rows)
+        try:
+            sprite.view("box", face, Path(tmp, "grid.txt"), depth)
+        except SystemExit:
+            continue
+        raise AssertionError("wrong grid size or unknown symbol must stop")
 
     for name in ("a.png", "a.gif", "a.tga", "a.tiff"):
         assert accepted(name), name

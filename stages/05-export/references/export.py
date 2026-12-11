@@ -45,19 +45,17 @@ def glb_json(path):
 
 
 def snapshot(obs):
-    """name -> (parent, world position, world size, set of colours shown)"""
+    """name -> (parent, world position, world size, texture colours, texture coordinates)"""
     found = {}
     for ob in obs:
         base = ob.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Base Color"].links[0].from_node.image
         w, h = base.size
         px = base.pixels[:]
-        colours = set()
-        for loop in ob.data.uv_layers[0].data:
-            o = (int(loop.uv.y * h) * w + int(loop.uv.x * w)) * 4
-            colours.add(tuple(round(v * 255) for v in px[o:o + 3]))
+        colours = {tuple(round(v * 255) for v in px[o:o + 3]) for o in range(0, w * h * 4, 4)}
+        uvs = {(round(l.uv.x, 3), round(l.uv.y, 3)) for l in ob.data.uv_layers[0].data}
         corners = [ob.matrix_world @ v.co for v in ob.data.vertices]
         size = [max(c[i] for c in corners) - min(c[i] for c in corners) for i in range(3)]
-        found[ob.name] = (ob.parent.name if ob.parent else None, list(ob.matrix_world.translation), size, colours)
+        found[ob.name] = (ob.parent.name if ob.parent else None, list(ob.matrix_world.translation), size, colours, uvs)
     return found
 
 
@@ -87,13 +85,15 @@ for path in paths:
         bpy.context.view_layer.update()
         got = snapshot([o for o in bpy.context.scene.objects if o.type == "MESH"])
     assert got.keys() == want.keys(), f"{path.name}: objects {sorted(got)} != {sorted(want)}"
-    for name, (parent, pos, size, colours) in want.items():
-        g_parent, g_pos, g_size, g_colours = got[name]
+    for name, (parent, pos, size, colours, uvs) in want.items():
+        g_parent, g_pos, g_size, g_colours, g_uvs = got[name]
         assert g_parent == parent, f"{path.name}: {name} parent {g_parent} != {parent}"
         assert max(abs(a - b) for a, b in zip(pos + size, g_pos + g_size)) < 1e-3, \
             f"{path.name}: {name} pivot/size {g_pos} {g_size} != {pos} {size}"
         assert all(any(max(abs(a - b) for a, b in zip(c, d)) <= 1 for d in colours) for c in g_colours), \
             f"{path.name}: {name} colours changed"
+        assert all(any(abs(u - a) < 2e-3 and abs(v - b) < 2e-3 for a, b in uvs) for u, v in g_uvs), \
+            f"{path.name}: {name} texture coordinates changed"
 
 lines = [f"# {slug} export notes", "", f"- Files: {', '.join(p.name for p in paths)}",
          f"- Triangles: {stats['total_tris']}",

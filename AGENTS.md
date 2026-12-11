@@ -10,10 +10,10 @@ Turns an 8-bit sprite into a low-poly game model (`.blend`, `.glb`, `.fbx`) that
 ├── CONTEXT.md         (task routing)
 ├── .agents/skills/    (Blender skills and the sprite-to-lowpoly runner; .claude/skills links here)
 ├── setup/             (settings chosen for this workflow)
-├── shared/            (sprite.py: intake, upscale, archive; parts.py: separate parts)
+├── shared/            (sprite.py: intake, upscale, views, archive; parts.py: separate parts; stage.py: render and check)
 ├── stages/            (hold files only while a run is in progress)
 │   ├── 01-intake/     (drop the 8-bit image in input/)
-│   ├── 02-upscale/    (higher resolution reference)
+│   ├── 02-views/      (enlarged reference and the other sides)
 │   ├── 03-model/      (low-poly model with palette UVs)
 │   ├── 04-texture/    (colour check, quality gate, final .blend)
 │   ├── 05-export/     (.glb and .fbx)
@@ -26,7 +26,7 @@ Turns an 8-bit sprite into a low-poly game model (`.blend`, `.glb`, `.fbx`) that
 | Keyword | Action |
 |---------|--------|
 | `setup` | Show `setup/questionnaire.md` and change a setting if asked |
-| `status` | List finished runs in `runs/`. For the run in progress, a stage is COMPLETE if its `output/` has files other than `.gitkeep`, otherwise PENDING |
+| `status` | Run `python3 shared/sprite.py status` and report it |
 
 ## What to Load
 
