@@ -6,7 +6,7 @@ Check the sprite, extract its palette and record the brief for this run.
 
 | Source | File/Location | Section/Scope | Why |
 |--------|--------------|---------------|-----|
-| User | `stages/01-intake/input/` | One PNG with a transparent background | The source sprite |
+| User | `stages/01-intake/input/` | One still image with a transparent background: PNG, GIF, lossless WebP, TGA or TIFF | The source sprite |
 
 ## Process
 

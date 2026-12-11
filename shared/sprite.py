@@ -17,6 +17,7 @@ INTAKE = STAGES / "01-intake" / "output"
 UPSCALE = STAGES / "02-upscale" / "output"
 RUNS = STAGES.parent / "runs"
 MAX_COLOURS = 256
+FORMATS = ("PNG", "GIF", "WEBP", "TGA", "TIFF")    # can keep transparency and exact colours
 
 
 def check_slug(slug):
@@ -55,7 +56,14 @@ def intake(image, slug):
              if f.parent.name == "output" and not f.name.startswith(f"{slug}-") and f.stem != slug]
     if other:
         raise SystemExit(f"Stages still hold another run: {other}. Archive it first (stage 06).")
-    im = Image.open(image).convert("RGBA")
+    im = Image.open(image)
+    if im.format not in FORMATS:
+        raise SystemExit(f"{im.format} is not supported. Use {', '.join(FORMATS)}.")
+    if getattr(im, "n_frames", 1) > 1:
+        raise SystemExit("The image has several frames or pages. Save the one you want as its own file.")
+    if im.format == "WEBP" and b"VP8 " in Path(image).read_bytes():
+        raise SystemExit("Lossy WebP changes colours. Save it as lossless WebP or PNG.")
+    im = im.convert("RGBA")
     if im.getchannel("A").getextrema()[0] == 255:
         raise SystemExit("No transparent background. Remove the background first (alpha 0), then rerun.")
     # Alpha is made fully on or off so the silhouette is unambiguous.
@@ -66,7 +74,7 @@ def intake(image, slug):
             key = f"#{r:02x}{g:02x}{b:02x}"
             counts[key] = counts.get(key, 0) + n
     if not counts or len(counts) > MAX_COLOURS:
-        raise SystemExit(f"{len(counts)} colours found, expected 1 to {MAX_COLOURS}. Is this really 8-bit art (PNG, not JPEG)?")
+        raise SystemExit(f"{len(counts)} colours found, expected 1 to {MAX_COLOURS}. Is this really 8-bit art (not lossy compressed)?")
     INTAKE.mkdir(parents=True, exist_ok=True)
     im.save(INTAKE / f"{slug}-source.png")
     palette = sorted(counts, key=counts.get, reverse=True)
